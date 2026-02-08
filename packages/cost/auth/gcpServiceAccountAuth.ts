@@ -5,9 +5,9 @@
 
 import {
   CacheProvider,
-  Result,
+  CacheResult as Result,
   TokenWithTTL,
-} from "../../common/cache/provider";
+} from "../common/cache/provider";
 
 interface ServiceAccount {
   type: string;

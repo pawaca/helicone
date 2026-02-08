@@ -1,6 +1,25 @@
-import { getMapper } from "../../llm-mapper/path-mapper";
 import { getProviderConfig } from "./providers";
-import { Creator, CreatorModelMapping, Parameters, Provider } from "./types";
+import { Creator, CreatorModelMapping, MapperName, Parameters, Provider } from "./types";
+
+// eslint-disable-next-line @typescript-eslint/no-var-requires
+declare const require: any;
+
+/**
+ * Try to load the mapper from llm-mapper if available (monorepo context).
+ * Falls back to returning the mapper name string for standalone use.
+ */
+let _getMapper: ((name: MapperName) => any) | null = null;
+try {
+  const mod = require("../../llm-mapper/path-mapper");
+  _getMapper = mod.getMapper;
+} catch {
+  // Not available in standalone mode
+}
+
+function getMapper(name: MapperName): any {
+  if (_getMapper) return _getMapper(name);
+  return name; // Return name string as fallback
+}
 
 /**
  * Model mapping for the three main creators: OpenAI, Anthropic, and Google

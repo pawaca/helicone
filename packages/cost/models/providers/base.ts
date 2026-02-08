@@ -9,7 +9,7 @@ import type {
   ResponseFormat,
   PluginId,
 } from "../types";
-import { CacheProvider } from "../../../common/cache/provider";
+import { CacheProvider } from "../../common/cache/provider";
 
 /**
  * Base Provider class - all methods are pure, no state mutation

@@ -1,7 +1,7 @@
 import { BaseProvider } from "./base";
 import type { Endpoint, RequestParams, AuthContext, AuthResult, RequestBodyContext } from "../types";
-import type { CacheProvider } from "../../../common/cache/provider";
-import { toGoogle } from "@helicone-package/llm-mapper/transform/providers/openai/request/toGoogle";
+import type { CacheProvider } from "../../common/cache/provider";
+import { toGoogle } from "../../types/toGoogle";
 
 export class GoogleProvider extends BaseProvider {
   readonly displayName = "Google AI Studio";

@@ -1,5 +1,8 @@
-import { MapperName, PathMapper } from "../../llm-mapper/path-mapper";
-import { LLMRequestBody } from "../../llm-mapper/types";
+/**
+ * Mapper type names for request/response transformation.
+ * Originally from @helicone-package/llm-mapper, inlined for standalone use.
+ */
+export type MapperName = "openai-chat" | "anthropic-chat" | "gemini-chat";
 
 // Define the three main model creators we're focusing on
 export type Creator = "OpenAI" | "Anthropic" | "Google" | "Meta" | "DeepSeek";
@@ -43,7 +46,7 @@ export interface Parameters {
   max_tokens?: number;
   reasoning_effort?: "low" | "medium" | "high";
   endpoint?: string;
-  mapper?: PathMapper<unknown, LLMRequestBody>;
+  mapper?: any; // PathMapper instance - optional dependency
   [key: string]: any; // Allow for additional parameters
 }
 

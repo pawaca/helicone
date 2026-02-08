@@ -15,7 +15,7 @@ import {
 } from "./build-indexes";
 import { buildModelId } from "./provider-helpers";
 import { ModelProviderName, providers } from "./providers";
-import { Result, ok, err } from "../../common/result";
+import { Result, ok, err } from "../common/result";
 import { ModelName, ModelProviderConfigId } from "./registry-types";
 
 // Import all models and endpoints from authors

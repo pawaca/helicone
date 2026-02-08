@@ -1,6 +1,6 @@
 import { IUsageProcessor, ParseInput } from "./IUsageProcessor";
 import { ModelUsage } from "./types";
-import { Result } from "../../common/result";
+import { Result } from "../common/result";
 
 export interface OpenRouterCostDetails {
   upstream_inference_cost?: number;

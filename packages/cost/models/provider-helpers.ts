@@ -1,4 +1,4 @@
-import { err, ok, Result } from "../../common/result";
+import { err, ok, Result } from "../common/result";
 import type {
   Endpoint,
   ModelProviderConfig,
@@ -11,8 +11,8 @@ import type {
 } from "./types";
 import { providers, ModelProviderName } from "./providers";
 import { BaseProvider } from "./providers/base";
-import { Provider } from "@helicone-package/llm-mapper/types";
-import { CacheProvider } from "../../common/cache/provider";
+import { Provider } from "../types/providers";
+import { CacheProvider } from "../common/cache/provider";
 import { registry } from "./registry";
 
 export function heliconeProviderToModelProviderName(

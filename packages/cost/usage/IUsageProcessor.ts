@@ -1,5 +1,5 @@
 import { ModelUsage } from "./types";
-import { Result } from "../../common/result";
+import { Result } from "../common/result";
 
 export interface ParseInput {
   responseBody: string;

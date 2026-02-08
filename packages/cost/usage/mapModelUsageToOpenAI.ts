@@ -1,5 +1,5 @@
 import { ModelUsage, ModalityUsage } from "./types";
-import { OpenAIUsage, ModalityTokenDetails } from "@helicone-package/llm-mapper/transform/types/common";
+import { OpenAIUsage, ModalityTokenDetails } from "../types/openai";
 
 function mapModalityUsageToTokenDetails(usage: ModalityUsage): ModalityTokenDetails {
   return {

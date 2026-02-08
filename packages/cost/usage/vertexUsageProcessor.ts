@@ -1,10 +1,10 @@
 import { IUsageProcessor, ParseInput } from "./IUsageProcessor";
 import { ModelUsage } from "./types";
-import { Result } from "../../common/result";
+import { Result } from "../common/result";
 import { BedrockUsageProcessor } from "./bedrockUsageProcessor";
 import { OpenAIUsageProcessor } from "./openAIUsageProcessor";
-import { GoogleResponseBody } from "@helicone-package/llm-mapper/transform/types/google";
-import { mapGoogleUsageToModelUsage } from "@helicone-package/llm-mapper/transform/providers/google/utils/mapGoogleUsageToModelUsage";
+import { GoogleResponseBody } from "../types/google";
+import { mapGoogleUsageToModelUsage } from "../types/mapGoogleUsageToModelUsage";
 
 export class VertexOpenAIUsageProcessor extends OpenAIUsageProcessor {
   protected extractUsageFromResponse(response: GoogleResponseBody): ModelUsage {

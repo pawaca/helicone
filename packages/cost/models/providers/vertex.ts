@@ -8,8 +8,8 @@ import type {
   ResponseFormat,
 } from "../types";
 import { getGoogleAccessToken } from "../../auth/gcpServiceAccountAuth";
-import { CacheProvider } from "../../../common/cache/provider";
-import { toGoogle } from "@helicone-package/llm-mapper/transform/providers/openai/request/toGoogle";
+import { CacheProvider } from "../../common/cache/provider";
+import { toGoogle } from "../../types/toGoogle";
 
 export class VertexProvider extends BaseProvider {
   readonly displayName = "Vertex AI";

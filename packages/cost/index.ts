@@ -15,6 +15,12 @@ export { getUsageProcessor } from "./usage/getUsageProcessor";
 export type { ModelUsage } from "./usage/types";
 export type { ModelProviderName } from "./models/providers";
 
+// Re-export inlined types for standalone consumers
+export type { OpenAIUsage, ModalityTokenDetails } from "./types/openai";
+export type { GoogleResponseBody, GoogleUsageMetadata } from "./types/google";
+export type { Result } from "./common/result";
+export { mapModelUsageToOpenAI } from "./usage/mapModelUsageToOpenAI";
+
 export type ModelWithProvider = {
   provider: string;
   modelRow: ModelRow;
