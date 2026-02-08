@@ -1,6 +1,3 @@
-import { SignatureV4 } from "@smithy/signature-v4";
-import { Sha256 } from "@aws-crypto/sha256-js";
-import { HttpRequest } from "@smithy/protocol-http";
 import { BaseProvider } from "./base";
 import type {
   AuthContext,
@@ -71,6 +68,11 @@ export class BedrockProvider extends BaseProvider {
         "Bedrock authentication requires requestMethod, requestUrl, and requestBody"
       );
     }
+
+    // Lazy-load AWS deps so the package works without them installed
+    const { SignatureV4 } = await import("@smithy/signature-v4");
+    const { Sha256 } = await import("@aws-crypto/sha256-js");
+    const { HttpRequest } = await import("@smithy/protocol-http");
 
     const awsRegion = endpoint.userConfig.region || "us-west-1";
     const sigv4 = new SignatureV4({

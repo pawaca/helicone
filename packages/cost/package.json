@@ -1,18 +1,17 @@
 {
   "name": "@helicone-package/cost",
-  "types": "./",
-  "sideEffects": false,
   "version": "1.0.0",
-  "description": "LLM model cost calculation package. Supports 34+ providers including OpenAI, Anthropic, Google, AWS Bedrock, and more. Can be used standalone or as part of the Helicone monorepo.",
+  "description": "LLM model cost calculation package. Supports 34+ providers including OpenAI, Anthropic, Google, AWS Bedrock, and more.",
+  "main": "./index.ts",
+  "types": "./index.ts",
+  "sideEffects": false,
   "scripts": {
     "test": "jest"
   },
-  "dependencies": {
+  "optionalDependencies": {
     "@aws-crypto/sha256-js": "^5.2.0",
     "@smithy/protocol-http": "^4.1.7",
-    "@smithy/signature-v4": "^4.2.3"
-  },
-  "optionalDependencies": {
+    "@smithy/signature-v4": "^4.2.3",
     "@helicone-package/llm-mapper": "*"
   },
   "devDependencies": {
